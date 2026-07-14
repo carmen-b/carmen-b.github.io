@@ -1,26 +1,29 @@
 ---
 layout: layout.njk
 permalink: /about.html
-title: About | Carmen Balaban
+title: About
 ---
-<section class="section">
-  <div class="container">
-    <div class="section-header centered">
-      <h1>About Carmen</h1>
-      <p>Freelance graphic designer with a focus on visual identity and illustrative storytelling.</p>
+<section class="container about-grid">
+  <div>
+    <span class="section-label">About</span>
+    <h1>I build identities and visuals that blend shape, color, and storytelling.</h1>
+    <div class="about-intro">
+      <p>I'm Carmen Balaban, a freelance graphic designer based in Baia Mare, Romania. I specialize in logo design, stationery, advertising, web design, and digital illustration.</p>
+      <p>As a freelancer, I've developed a wide range of work: advertising posters, brochures, catalogs, and product collections for school supplies. I've also participated in design competitions, exhibitions, arts and crafts fairs, and festival projects focused on visual arts.</p>
+      <p>Outside project work, I enjoy crossword puzzles, origami, and practicing Copperplate calligraphy. I'm always open to new challenges and collaborations. <a class="inline-link" href="/files/carmen-balaban-cv.pdf">View resume →</a></p>
     </div>
 
-    <div class="about-layout">
-      <aside class="about-profile">
-        <img src="/images/about-image.jpg" alt="Portrait of Carmen Balaban">
-        <a class="btn btn-primary" href="/files/carmen-balaban-cv.pdf">View Resume</a>
-      </aside>
-
-      <div class="about-copy">
-        <p>I’m Carmen Balaban, a freelance graphic designer based in Baia Mare, Romania. I specialize in logo design, stationery, advertising, web design, and digital illustration.</p>
-        <p>As a freelancer, I’ve developed a wide range of work: advertising posters, brochures, catalogs, and product collections for school supplies. I’ve also participated in design competitions, exhibitions, arts and crafts fairs, and festival projects focused on visual arts.</p>
-        <p>Outside project work, I enjoy crossword puzzles, origami, and practicing Copperplate calligraphy. I’m always open to new challenges and collaborations.</p>
+    <div class="services">
+      <span class="section-label">Services</span>
+      <div class="services-grid">
+        <span>Brand Identity</span><span>Illustration</span>
+        <span>Print &amp; Editorial</span><span>Stationery</span>
+        <span>Web Design</span><span>Art Direction</span>
       </div>
     </div>
   </div>
+
+  <img class="about-portrait" src="/images/about-image.jpg" alt="Portrait of Carmen Balaban">
 </section>
+
+{% include "contact-cta.njk" %}

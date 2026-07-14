@@ -6,40 +6,35 @@ pagination:
   alias: category
 permalink: "/portfolio/{{ category.slug }}/index.html"
 eleventyComputed:
-  title: "{{ category.label }} Portfolio | Carmen Balaban"
+  title: "{{ category.label }} Portfolio"
 ---
-<section class="section">
-  <div class="container">
-    <div class="section-header centered">
-      <h1>{{ category.heading }}</h1>
-      <p>{{ category.description }}</p>
-    </div>
+<section class="container page-head">
+  <span class="section-label">Portfolio</span>
+  <h1>{{ category.heading }}</h1>
+  <p>{{ category.description }}</p>
+</section>
 
-    <nav aria-label="Portfolio filters">
-      <ul class="filter-list">
-        <li><a href="/portfolio/">All</a></li>
-        {% for categoryItem in collections.portfolioCategories %}
-        <li>
-          <a href="/portfolio/{{ categoryItem.slug }}/" {% if categoryItem.slug == category.slug %}class="is-active"{% endif %}>{{ categoryItem.label }}</a>
-        </li>
-        {% endfor %}
-      </ul>
-    </nav>
+<section class="container">
+  <nav class="filter-row" aria-label="Portfolio filters">
+    <a href="/portfolio/">All</a>
+    {% for categoryItem in collections.portfolioCategories %}
+    <a href="/portfolio/{{ categoryItem.slug }}/" {% if categoryItem.slug == category.slug %}class="is-active"{% endif %}>{{ categoryItem.label }}</a>
+    {% endfor %}
+  </nav>
 
-    <div class="portfolio-grid">
-      {% for item in collections.portfolioItems %}
-      {% if item.data.category == category.slug %}
-      <article class="portfolio-card">
-        <a href="{{ item.data.slug }}.html" title="{{ item.data.title }}">
-          <img src="{{ item.data.slug }}-thumb.jpg" alt="{{ item.data.title }} thumbnail">
-          <div class="portfolio-meta">
-            <h2>{{ item.data.title }}</h2>
-            <p>{{ category.label }}</p>
-          </div>
-        </a>
-      </article>
-      {% endif %}
-      {% endfor %}
-    </div>
+  <div class="work-grid">
+    {% for item in collections.portfolioItems %}
+    {% if item.data.category == category.slug %}
+    <a class="work-card" href="{{ item.data.slug }}.html">
+      <img class="work-thumb" src="{{ item.data.slug }}-thumb.jpg" alt="{{ item.data.title }}" loading="lazy">
+      <div class="work-meta">
+        <span class="work-title">{{ item.data.title }}</span>
+        <span class="work-category">{{ category.label }}</span>
+      </div>
+    </a>
+    {% endif %}
+    {% endfor %}
   </div>
 </section>
+
+{% include "contact-cta.njk" %}

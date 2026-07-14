@@ -25,6 +25,23 @@ module.exports = function (eleventyConfig) {
     return Array.from(categoryMap.values()).sort((a, b) => (a.order || 0) - (b.order || 0));
   });
 
+  eleventyConfig.addCollection("featuredWork", (collectionApi) => {
+    const items = collectionApi
+      .getFilteredByGlob("src/portfolio/*/*.md")
+      .sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+    const byCategory = new Map();
+
+    for (const item of items) {
+      if (!byCategory.has(item.data.category)) {
+        byCategory.set(item.data.category, item);
+      }
+    }
+
+    return Array.from(byCategory.values()).sort(
+      (a, b) => (a.data.categoryOrder || 0) - (b.data.categoryOrder || 0),
+    );
+  });
+
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
   eleventyConfig.addPassthroughCopy({ "src/files": "files" });
   eleventyConfig.addPassthroughCopy({ "src/styles": "styles" });

@@ -1,62 +1,48 @@
 ---
 layout: layout.njk
 permalink: /contact.html
-title: Contact | Carmen Balaban
+title: Contact
 ---
-<section class="section">
-  <div class="container">
-    <div class="section-header centered">
-      <h1>Let’s Work Together</h1>
-      <p>If you have a project in mind, send a quick brief and I’ll get back to you.</p>
-    </div>
+<section class="container contact-grid">
+  <div>
+    <span class="section-label">Contact</span>
+    <h1>Let's work together.</h1>
+    <p class="contact-lede">Tell me a little about your project and I'll get back to you within a couple of days.</p>
 
-    <div class="contact-layout">
-      <section class="contact-panel">
-        <h2>Leave a Message</h2>
-        <p class="contact-sent">Message sent successfully.</p>
-
-        <form class="contact-form" method="post">
-          <div class="field-grid">
-            <label>
-              Name
-              <input type="text" name="name" required>
-            </label>
-            <label>
-              Email
-              <input type="email" name="_replyto" required>
-            </label>
-          </div>
-
-          <label>
-            Subject
-            <input type="text" name="subject">
-          </label>
-
-          <label>
-            Message
-            <textarea name="message" rows="7" required></textarea>
-          </label>
-
-          <input type="hidden" name="_next" value="//www.carmenbalaban.com/contact.html?sent=1">
-          <input type="text" name="_gotcha" autocomplete="off" tabindex="-1" class="honeypot" aria-hidden="true">
-
-          <button type="submit" class="btn btn-primary">Send Message</button>
-        </form>
-      </section>
-
-      <aside class="contact-sidebar">
-        <h2>Contact</h2>
-        <p>I’m often juggling a few projects at a time, but I’m always interested in hearing what you’re building and where design can help.</p>
-        <ul class="contact-list">
-          <li><span>Phone</span> +40 765 275 808</li>
-          <li><span>Email</span> <a class="email-address"></a></li>
-        </ul>
-        <div class="social-links" aria-label="Social media links">
-          <a href="https://www.facebook.com/lakotacarmen" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://www.pinterest.com/carmenbalaban" target="_blank" rel="noopener noreferrer">Pinterest</a>
-          <a href="https://www.behance.net/CarmenBalaban" target="_blank" rel="noopener noreferrer">Behance</a>
-        </div>
-      </aside>
+    <div class="direct">
+      <span class="section-label">Direct</span>
+      <p>
+        <a class="email-address"></a><br>
+        <a href="tel:+40765275808">+40 765 275 808</a><br>
+        Baia Mare, Romania
+      </p>
+      <div class="social-links" aria-label="Social media links">
+        <a href="https://www.facebook.com/lakotacarmen" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.pinterest.com/carmenbalaban" target="_blank" rel="noopener noreferrer">Pinterest</a>
+        <a href="https://www.behance.net/CarmenBalaban" target="_blank" rel="noopener noreferrer">Behance</a>
+      </div>
     </div>
   </div>
+
+  <form class="contact-form" method="post">
+    <p class="contact-sent">Message sent successfully.</p>
+
+    <label>
+      Name
+      <input type="text" name="name" placeholder="Your name" required>
+    </label>
+    <label>
+      Email
+      <input type="email" name="_replyto" placeholder="you@example.com" required>
+    </label>
+    <label>
+      Project details
+      <textarea name="message" rows="5" placeholder="What are you working on?" required></textarea>
+    </label>
+
+    <input type="hidden" name="_next" value="//www.carmenbalaban.com/contact.html?sent=1">
+    <input type="text" name="_gotcha" autocomplete="off" tabindex="-1" class="honeypot" aria-hidden="true">
+
+    <button type="submit" class="btn">Send message</button>
+  </form>
 </section>

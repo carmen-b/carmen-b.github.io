@@ -1,36 +1,32 @@
 ---
 layout: layout.njk
 permalink: /portfolio/index.html
-title: Portfolio | Carmen Balaban
+title: Portfolio
 ---
-<section class="section">
-  <div class="container">
-    <div class="section-header centered">
-      <h1>Portfolio</h1>
-      <p>A curated selection of branding, print, stationery, and illustration projects.</p>
-    </div>
+<section class="container page-head">
+  <span class="section-label">Portfolio</span>
+  <h1>Selected projects in branding, illustration, and print.</h1>
+</section>
 
-    <nav aria-label="Portfolio filters">
-      <ul class="filter-list">
-        <li><a href="/portfolio/" class="is-active">All</a></li>
-        {% for category in collections.portfolioCategories %}
-        <li><a href="/portfolio/{{ category.slug }}/">{{ category.label }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
+<section class="container">
+  <nav class="filter-row" aria-label="Portfolio filters">
+    <a href="/portfolio/" class="is-active">All</a>
+    {% for category in collections.portfolioCategories %}
+    <a href="/portfolio/{{ category.slug }}/">{{ category.label }}</a>
+    {% endfor %}
+  </nav>
 
-    <div class="portfolio-grid">
-      {% for item in collections.portfolioItems %}
-      <article class="portfolio-card">
-        <a href="/portfolio/{{ item.data.category }}/{{ item.data.slug }}.html" title="{{ item.data.title }}">
-          <img src="{{ item.data.category }}/{{ item.data.slug }}-thumb.jpg" alt="{{ item.data.title }} thumbnail">
-          <div class="portfolio-meta">
-            <h2>{{ item.data.title }}</h2>
-            <p>{{ item.data.categoryLabel }}</p>
-          </div>
-        </a>
-      </article>
-      {% endfor %}
-    </div>
+  <div class="work-grid">
+    {% for item in collections.portfolioItems %}
+    <a class="work-card" href="/portfolio/{{ item.data.category }}/{{ item.data.slug }}.html">
+      <img class="work-thumb" src="{{ item.data.category }}/{{ item.data.slug }}-thumb.jpg" alt="{{ item.data.title }}" loading="lazy">
+      <div class="work-meta">
+        <span class="work-title">{{ item.data.title }}</span>
+        <span class="work-category">{{ item.data.categoryLabel }}</span>
+      </div>
+    </a>
+    {% endfor %}
   </div>
 </section>
+
+{% include "contact-cta.njk" %}
